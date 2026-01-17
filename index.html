@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbearia Imperial | Oficial</title>
+    
+    <style>
+        :root { --gold: #c5a059; --dark: #121212; --white: #ffffff; }
+        body { margin: 0; background-color: var(--dark); color: var(--white); font-family: sans-serif; scroll-behavior: smooth; }
+        
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; background: #000; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #333; }
+        .logo { font-weight: bold; font-size: 1.5rem; color: var(--gold); }
+        .nav-links { display: flex; list-style: none; gap: 20px; }
+        .nav-links a { color: white; text-decoration: none; font-size: 0.9rem; text-transform: uppercase; }
+
+        .hero { height: 80vh; display: flex; align-items: center; justify-content: center; text-align: center; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1000'); background-size: cover; background-position: center; }
+        .hero h1 { font-size: 3rem; margin-bottom: 10px; }
+        
+        .btn-primary { background: var(--gold); color: black; padding: 15px 35px; border: none; font-weight: bold; cursor: pointer; text-transform: uppercase; transition: 0.3s; }
+        .btn-primary:hover { background: #e2b96d; transform: scale(1.05); }
+
+        .services { padding: 80px 5%; text-align: center; }
+        .services-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; margin-top: 40px; }
+        .service-card { border: 1px solid var(--gold); padding: 30px; width: 250px; transition: 0.3s; }
+        .service-card:hover { background: #1a1a1a; }
+        .price { display: block; font-size: 1.5rem; color: var(--gold); margin-top: 15px; font-weight: bold; }
+
+        .booking { padding: 80px 5%; background: #0a0a0a; text-align: center; }
+        form { display: flex; flex-direction: column; max-width: 400px; margin: 30px auto; gap: 15px; }
+        input, select { padding: 12px; border-radius: 5px; border: 1px solid #333; background: #222; color: white; }
+        .btn-submit { background: var(--gold); color: black; padding: 15px; border: none; font-weight: bold; cursor: pointer; }
+        
+        #mensagemSucesso { display: none; margin-top: 20px; padding: 15px; background: rgba(197, 160, 89, 0.2); border: 1px solid var(--gold); color: var(--gold); }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">BARBEARIA IMPERIAL</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#servicos">Serviços</a></li>
+            <li><a href="#reservas">Agendar</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <div>
+            <h1>ESTILO & TRADIÇÃO</h1>
+            <p>Transforme seu visual com os melhores profissionais.</p><br>
+            <button onclick="irParaReservas()" class="btn-primary">AGENDAR AGORA</button>
+        </div>
+    </section>
+
+    <section id="servicos" class="services">
+        <h2>NOSSOS SERVIÇOS</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>CORTE DE CABELO</h3>
+                <p>Degradê, Social ou Moderno.</p>
+                <span class="price">R$ 50,00</span>
+            </div>
+            <div class="service-card">
+                <h3>BARBA COMPLETA</h3>
+                <p>Toalha quente e navalha.</p>
+                <span class="price">R$ 40,00</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="reservas" class="booking">
+        <h2>FAÇA SUA RESERVA</h2>
+        <form id="meuFormulario">
+            <input type="text" id="nome" placeholder="Seu Nome Completo" required>
+            <select id="servicoSelecionado" required>
+                <option value="">Escolha o serviço...</option>
+                <option value="Corte de Cabelo">Corte de Cabelo</option>
+                <option value="Barba">Barba</option>
+                <option value="Combo">Cabelo + Barba</option>
+            </select>
+            <input type="datetime-local" id="dataHora" required>
+            <button type="submit" class="btn-submit">CONFIRMAR AGENDAMENTO</button>
+        </form>
+        <div id="mensagemSucesso">✅ Reserva realizada com sucesso! Esperamos você.</div>
+    </section>
+
+    <script>
+        // Função do botão principal
+        function irParaReservas() {
+            document.getElementById('reservas').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Lógica do Formulário
+        document.getElementById('meuFormulario').addEventListener('submit', function(event) {
+            event.preventDefault(); // Impede a página de recarregar
+            
+            const nome = document.getElementById('nome').value;
+            const servico = document.getElementById('servicoSelecionado').value;
+            
+            // Mostrar mensagem de sucesso
+            const msg = document.getElementById('mensagemSucesso');
+            msg.style.display = 'block';
+            msg.innerText = `Pronto, ${nome}! Sua reserva para "${servico}" foi recebida.`;
+            
+            // Limpar campos
+            this.reset();
+            
+            // Alerta simples para confirmar que o JS rodou
+            alert("Reserva confirmada!");
+        });
+    </script>
+</body>
+</html>
